@@ -1,5 +1,5 @@
 -module(ex7).
--export([convert/2, maxitem/1, diff/3]).
+-export([convert/2, maxitem/1, diff/3, diff/0]).
 
 convert (Amount, cm) ->
     {inch, Amount / 2.54};
@@ -22,8 +22,7 @@ maxitem([_H|T], Max) ->
     maxitem(T, Max).
 
 
-% TODO 1d: diff(F, X, H) — numerische Ableitung (f(X+H) - f(X-H)) / (2*H)
-%   F ist eine anonyme Funktion, z. B. fun(X) -> 2*X*X*X - 12*X + 3 end
-%   Test: f(X) = 2*X^3 - 12*X + 3, f'(3) = 42 mit H = 1.0e-10
+diff() ->
+    diff(fun(X) -> 2*X*X*X - 12*X + 3 end, 3, 1.0e-10).
 diff(F, X, H) ->
-    ((F(X + H) - F(X - H)) / (2 * H)). 
+    ((F(X + H) - F(X - H)) / (2 * H)).
